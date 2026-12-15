@@ -13,10 +13,9 @@ export async function salvarPedido(data: DiagnosticoInput): Promise<{ ok: boolea
     console.error("diagnostico insert failed", error.message);
     return { ok: false };
   }
-  if (trap) return { ok: true }; // a bot: stored, not emailed
-
   const webhook = process.env.OZAVO_LEADS_WEBHOOK_URL;
-  const encaminhamentos = [
+  const encaminhamentos: Promise<unknown>[] = [];
+  if (!trap) encaminhamentos.push(
     notifyOwner(
       {
         subject: "Novo pedido de demonstração Ozavo",
@@ -24,14 +23,14 @@ export async function salvarPedido(data: DiagnosticoInput): Promise<{ ok: boolea
       },
       { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `diagnostico-${id}` },
     ).catch(() => console.error("Ozavo: falha ao enviar notificação do pedido", id)),
-  ];
+  );
 
   if (webhook) {
     encaminhamentos.push(
       fetch(webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, nome, escola, whatsapp, alunos, email, cargo, mensalidade }),
+        body: JSON.stringify({ nome, escola, whatsapp, email, cargo, alunos, mensalidade, site: trap ?? "" }),
         signal: AbortSignal.timeout(5000),
       })
         .then((response) => {

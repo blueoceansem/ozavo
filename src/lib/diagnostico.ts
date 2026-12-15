@@ -11,7 +11,8 @@ export const CARGOS = [
 ] as const;
 
 export const FAIXAS_MENSALIDADE = [
-  "Até R$ 1.500",
+  "Até R$ 800",
+  "R$ 800 a R$ 1.500",
   "R$ 1.500 a R$ 3.000",
   "R$ 3.000 a R$ 6.000",
   "Acima de R$ 6.000",
