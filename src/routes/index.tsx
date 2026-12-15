@@ -50,7 +50,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const CTA = "Quero o diagnóstico do meu funil de matrículas";
+const CTA = "Quero solicitar uma demonstração";
 
 const NAV = [
   { href: "#solucao", label: "Solução" },
@@ -307,7 +307,7 @@ function Header() {
           href="#diagnostico"
           className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-gradient-brand px-5 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
         >
-          Quero meu diagnóstico
+          Solicitar demonstração
         </a>
       </div>
     </header>
@@ -558,8 +558,7 @@ function NaPratica() {
                 <Wave className="text-brand-ice" bars={5} />
               </span>
               <p className="text-balance text-xl font-semibold leading-snug sm:text-2xl lg:text-3xl">
-                O diagnóstico mostra em qual etapa a sua escola perde famílias hoje, do primeiro
-                contato à rematrícula.
+                Na demonstração, você vê o Ozavo atendendo uma família na prática, do primeiro contato à rematrícula.
               </p>
             </div>
           </div>
@@ -615,12 +614,11 @@ function Formulario() {
               <p className="inline-flex max-w-full items-start gap-2.5 rounded-2xl border border-primary-foreground/30 bg-primary-foreground/15 px-4 py-2.5 text-sm font-medium leading-relaxed backdrop-blur-sm">
                 <Sparkles className="icon-beat mt-0.5 size-4 shrink-0 text-brand-ice" aria-hidden />
                 <span>
-                  Estamos selecionando escolas para a fase piloto do Ozavo. O diagnóstico é o
-                  primeiro passo.
+                  Estamos selecionando escolas para a fase piloto do Ozavo. A demonstração é o primeiro passo.
                 </span>
               </p>
               <h2 className="mt-6 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                Peça o diagnóstico do funil de matrículas da sua escola
+                Solicite uma demonstração do Ozavo para a sua escola
               </h2>
               <Wave className="mt-8 h-10 text-brand-ice/80" bars={21} />
             </Reveal>

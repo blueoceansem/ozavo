@@ -2,6 +2,21 @@ import { z } from "zod";
 
 export const FAIXAS_ALUNOS = ["menos de 200", "200 a 500", "500 a 1.000", "mais de 1.000"] as const;
 
+export const CARGOS = [
+  "Mantenedor(a) ou sócio(a)",
+  "Diretor(a)",
+  "Coordenador(a) ou gestor(a)",
+  "Secretaria ou atendimento",
+  "Outro",
+] as const;
+
+export const FAIXAS_MENSALIDADE = [
+  "Até R$ 1.500",
+  "R$ 1.500 a R$ 3.000",
+  "R$ 3.000 a R$ 6.000",
+  "Acima de R$ 6.000",
+] as const;
+
 export const diagnosticoSchema = z.object({
   nome: z.string().trim().min(2).max(120),
   escola: z.string().trim().min(2).max(160),
@@ -11,6 +26,9 @@ export const diagnosticoSchema = z.object({
     .transform((v) => v.replace(/\D/g, ""))
     .pipe(z.string().regex(/^\d{10,13}$/)),
   alunos: z.enum(FAIXAS_ALUNOS),
+  email: z.string().trim().max(254).email(),
+  cargo: z.enum(CARGOS),
+  mensalidade: z.enum(FAIXAS_MENSALIDADE),
   // Hidden field a person leaves empty.
   trap: z.string().max(200).optional(),
 });

@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
-import { FAIXAS_ALUNOS, diagnosticoSchema } from "@/lib/diagnostico";
+import { CARGOS, FAIXAS_ALUNOS, FAIXAS_MENSALIDADE, diagnosticoSchema } from "@/lib/diagnostico";
 import { enviarDiagnostico } from "@/lib/diagnostico.functions";
 
 const fieldClass =
@@ -22,6 +22,9 @@ export function DiagnosticForm() {
   const [escola, setEscola] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [alunos, setAlunos] = useState("");
+  const [email, setEmail] = useState("");
+  const [cargo, setCargo] = useState("");
+  const [mensalidade, setMensalidade] = useState("");
   const [trap, setTrap] = useState("");
   const [erro, setErro] = useState<string | null>(null);
 
@@ -29,7 +32,14 @@ export function DiagnosticForm() {
   const mutation = useMutation({
     mutationFn: enviar,
     onSuccess: (res) => {
-      if (!res.ok) setErro("Não foi possível enviar. Tente novamente.");
+      if (!res.ok) {
+        setErro("Não foi possível enviar. Tente novamente.");
+        return;
+      }
+      if (!trap) {
+        const { fbq } = window as Window & { fbq?: (command: "track", event: "Lead") => void };
+        fbq?.("track", "Lead");
+      }
     },
     onError: () => setErro("Não foi possível enviar. Tente novamente."),
   });
@@ -40,19 +50,21 @@ export function DiagnosticForm() {
     e.preventDefault();
     if (mutation.isPending) return;
     setErro(null);
-    const parsed = diagnosticoSchema.safeParse({ nome, escola, whatsapp, alunos, trap });
+    const parsed = diagnosticoSchema.safeParse({ nome, escola, whatsapp, alunos, email, cargo, mensalidade, trap });
     if (!parsed.success) {
       const campo = parsed.error.issues[0]?.path[0];
       setErro(
         campo === "whatsapp"
           ? "Informe um WhatsApp com DDD."
-          : campo === "alunos"
+          : campo === "email"
+            ? "Informe um e-mail válido."
+            : campo === "alunos"
             ? "Selecione quantos alunos a escola tem."
             : "Preencha todos os campos.",
       );
       return;
     }
-    mutation.mutate({ data: { nome, escola, whatsapp, alunos: parsed.data.alunos, trap } });
+    mutation.mutate({ data: parsed.data });
   }
 
   if (enviado) {
@@ -78,7 +90,7 @@ export function DiagnosticForm() {
       onSubmit={onSubmit}
       noValidate
       className="rounded-3xl bg-card p-6 shadow-panel sm:p-8"
-      aria-label="Pedido de diagnóstico"
+      aria-label="Pedido de demonstração"
     >
       <div className="grid gap-4">
         <div className="grid gap-1.5">
@@ -157,6 +169,52 @@ export function DiagnosticForm() {
           </div>
         </div>
 
+        <div className="grid gap-1.5">
+          <label htmlFor="email" className="text-sm font-medium text-foreground">E-mail</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            maxLength={254}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={fieldClass}
+          />
+        </div>
+        {[
+          { name: "cargo", label: "Cargo", options: CARGOS, value: cargo, setValue: setCargo },
+          {
+            name: "mensalidade",
+            label: "Mensalidade média",
+            options: FAIXAS_MENSALIDADE,
+            value: mensalidade,
+            setValue: setMensalidade,
+          },
+        ].map(({ name, label, options, value, setValue }) => (
+          <div key={name} className="grid gap-1.5">
+            <label htmlFor={name} className="text-sm font-medium text-foreground">{label}</label>
+            <div className="relative">
+              <select
+                id={name}
+                name={name}
+                required
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+                className={`${fieldClass} appearance-none pr-10`}
+              >
+                <option value="" disabled>Selecione</option>
+                {options.map((option) => <option key={option} value={option}>{option}</option>)}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden
+              />
+            </div>
+          </div>
+        ))}
+
         {/* hidden field: people leave it empty */}
         <div className="hidden" aria-hidden>
           <label htmlFor="site">Site</label>
@@ -182,7 +240,7 @@ export function DiagnosticForm() {
           className="group mt-1 inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gradient-brand px-8 text-base font-semibold text-primary-foreground shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40 disabled:translate-y-0 disabled:opacity-70"
         >
           {mutation.isPending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
-          Quero meu diagnóstico
+          Quero minha demonstração
           {mutation.isPending ? null : (
             <ArrowRight
               className="size-5 transition-transform duration-300 group-hover:translate-x-1"
