@@ -585,8 +585,8 @@ function Formulario() {
       <div className="mx-auto max-w-7xl drop-shadow-[0_30px_40px_color-mix(in_oklab,var(--brand-deep)_30%,transparent)]">
         <div className="notch relative isolate overflow-hidden rounded-3xl bg-brand-panel px-6 py-12 text-primary-foreground sm:px-10 sm:py-16 lg:px-14 lg:py-20">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-            <Reveal variant="left" className="min-w-0">
-              <p className="inline-flex max-w-full items-start gap-2.5 rounded-2xl border border-primary-foreground/30 bg-primary-foreground/15 px-4 py-2.5 text-sm font-medium leading-relaxed backdrop-blur-sm">
+            <Reveal variant="left" className="min-w-0 text-center lg:text-left">
+              <p className="inline-flex max-w-full items-center justify-center gap-2.5 lg:items-start lg:justify-start rounded-2xl border border-primary-foreground/30 bg-primary-foreground/15 px-4 py-2.5 text-sm font-medium leading-relaxed backdrop-blur-sm">
                 <Sparkles className="icon-beat mt-0.5 size-4 shrink-0 text-brand-ice" aria-hidden />
                 <span>
                   Estamos selecionando escolas para a fase piloto do Ozavo. A demonstração é o primeiro passo.
@@ -595,7 +595,7 @@ function Formulario() {
               <h2 className="mt-6 text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 Solicite uma demonstração do Ozavo para a sua escola
               </h2>
-              <Wave className="mt-8 h-10 text-brand-ice/80" bars={21} />
+              <Wave className="mx-auto mt-8 h-10 w-fit text-brand-ice/80 lg:mx-0" bars={21} />
             </Reveal>
             <Reveal variant="right" delay={150} className="min-w-0 text-foreground">
               <DiagnosticForm />
