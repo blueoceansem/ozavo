@@ -333,7 +333,9 @@ function Hero() {
               </Reveal>
               <Reveal delay={120}>
                 <h1 className="mt-6 text-balance text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl lg:text-[3.2rem]">
-                  <span className="text-brand-ice">Diretor de escola</span>, cada família sem retorno pode ser uma{" "}
+                  <span className="text-brand-ice">Diretor de escola</span>, cada família{" "}
+                  <span className="underline decoration-brand-ice underline-offset-4">sem retorno</span>{" "}
+                  pode ser uma{" "}
                   <span className="text-brand-ice">matrícula de 2027</span> indo para outra
                   escola.
                 </h1>
