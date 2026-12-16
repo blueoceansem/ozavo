@@ -180,6 +180,7 @@ const FAQ = [
 function Index() {
   return (
     <div className="min-h-screen overflow-x-clip bg-background">
+      <div className="oz-scroll-progress" aria-hidden="true" />
       <Header />
       <main>
         <Hero />
@@ -318,7 +319,7 @@ function Hero() {
     <section id="topo" className="scroll-mt-28 px-3 pt-6 md:px-8 md:pt-10">
       <div className="mx-auto max-w-7xl drop-shadow-[0_30px_40px_color-mix(in_oklab,var(--brand-deep)_30%,transparent)]">
         <div className="notch relative isolate overflow-hidden rounded-3xl bg-brand-panel px-6 py-12 text-primary-foreground sm:px-10 sm:py-16 lg:px-14 lg:py-20">
-
+          <span className="oz-hero-accent" aria-hidden="true" />
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
             <div className="min-w-0">
               <Reveal>
@@ -510,7 +511,7 @@ function NaPratica() {
           />
           {PASSOS.map((p, i) => (
             <li key={p.text} className="relative">
-              <Reveal delay={i * 140} className="h-full">
+              <Reveal delay={i * 100} variant="zoom" className="h-full">
                 <div className="group grid h-full grid-cols-[auto_minmax(0,1fr)] gap-4 lg:grid-cols-1 lg:justify-items-center lg:text-center">
                   <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-action text-primary-foreground shadow-glow">
                     <span
@@ -556,11 +557,10 @@ function Perguntas() {
     <section id="perguntas" className="scroll-mt-28 px-4 py-20 md:px-8 lg:py-28">
       <div className="mx-auto max-w-4xl">
         <SectionHeading title="Perguntas frequentes" />
-        <Reveal className="mt-12">
-          <Accordion type="single" collapsible className="grid gap-4">
-            {FAQ.map((f, i) => (
+        <Accordion type="single" collapsible className="mt-12 grid gap-4">
+          {FAQ.map((f, i) => (
+            <Reveal key={f.q} delay={(i % 3) * 75}>
               <AccordionItem
-                key={f.q}
                 value={`faq-${i}`}
                 className="rounded-2xl border border-border/80 bg-card/85 px-5 shadow-card backdrop-blur-sm transition-colors data-[state=open]:border-primary/50 data-[state=open]:bg-card sm:px-7"
               >
@@ -571,9 +571,9 @@ function Perguntas() {
                   {f.a}
                 </AccordionContent>
               </AccordionItem>
-            ))}
-          </Accordion>
-        </Reveal>
+            </Reveal>
+          ))}
+        </Accordion>
       </div>
     </section>
   );
