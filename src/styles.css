@@ -21,8 +21,7 @@
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
  *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
+ * The :root and .dark blocks define semantic colors. Brand colors use the exact values from the manual.
  *
  * To add a new semantic color:
  * 1. Add the variable to :root (light value) and .dark (dark value)
@@ -30,7 +29,7 @@
  */
 
 @theme inline {
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --color-brand-blue: var(--brand-blue);
   --color-brand-deep: var(--brand-deep);
   --color-brand-ice: var(--brand-ice);
@@ -80,47 +79,34 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: #f8fafc;
+  --foreground: #071d3a;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: #071d3a;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.68 0.13 222);
+  --popover-foreground: #071d3a;
+  --primary: #0052cc;
   --primary-foreground: oklch(1 0 0);
-  --brand-blue: oklch(0.546 0.245 262.881);
-  --brand-deep: oklch(0.52 0.17 255);
-  --brand-ice: oklch(0.94 0.07 205);
-  --surface-dark: oklch(0.13 0.028 261.692);
-  --surface-dark-foreground: oklch(0.96 0.01 250);
-  --gradient-brand: linear-gradient(90deg, var(--primary), var(--brand-blue));
-  --gradient-hero: linear-gradient(
-    135deg,
-    oklch(0.72 0.12 222) 0%,
-    oklch(0.66 0.14 235) 28%,
-    var(--brand-deep) 72%,
-    oklch(0.5 0.19 258) 100%
-  );
-  --gradient-soft: linear-gradient(
-    120deg,
-    color-mix(in oklab, var(--primary) 14%, transparent),
-    color-mix(in oklab, var(--brand-blue) 12%, transparent)
-  );
+  --brand-blue: #0052cc;
+  --brand-deep: #071d3a;
+  --brand-ice: #00b4d8;
+  --surface-dark: #071d3a;
+  --surface-dark-foreground: #ffffff;
   --shadow-card: 0 1px 2px color-mix(in oklab, var(--brand-deep) 6%, transparent),
     0 12px 32px -16px color-mix(in oklab, var(--brand-deep) 28%, transparent);
   --shadow-glow: 0 18px 40px -14px color-mix(in oklab, var(--primary) 60%, transparent);
   --shadow-panel: 0 30px 70px -30px color-mix(in oklab, var(--brand-deep) 65%, transparent);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
+  --secondary: #f8fafc;
+  --secondary-foreground: #071d3a;
+  --muted: #f8fafc;
   --muted-foreground: oklch(0.48 0.04 257);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --accent: #f8fafc;
+  --accent-foreground: #071d3a;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.929 0.013 255.508);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.68 0.13 222);
+  --ring: #0052cc;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -138,14 +124,14 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
+  --background: #071d3a;
+  --foreground: #ffffff;
+  --card: #071d3a;
+  --card-foreground: #ffffff;
+  --popover: #071d3a;
+  --popover-foreground: #ffffff;
+  --primary: #0052cc;
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.279 0.041 260.031);
   --secondary-foreground: oklch(0.984 0.003 247.858);
   --muted: oklch(0.279 0.041 260.031);
@@ -156,7 +142,7 @@
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
+  --ring: #00b4d8;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -185,41 +171,26 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 }
 
 /* ---------- Ozavo landing: surfaces ---------- */
-@utility bg-page-grid {
-  background-color: var(--background);
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--primary) 9%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 9%, transparent) 1px, transparent 1px),
-    radial-gradient(60rem 40rem at 10% 0%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%),
-    radial-gradient(50rem 36rem at 95% 30%, color-mix(in oklab, var(--brand-blue) 9%, transparent), transparent 70%);
-  background-size:
-    28px 28px,
-    28px 28px,
-    100% 100%,
-    100% 100%;
+@utility bg-brand-action {
+  background-color: var(--primary);
 }
 
-@utility bg-gradient-brand {
-  background-image: var(--gradient-brand);
+@utility bg-brand-panel {
+  background-color: var(--surface-dark);
 }
 
-@utility bg-gradient-hero {
-  background-image: var(--gradient-hero);
+@utility bg-brand-soft {
+  background-color: var(--secondary);
 }
 
-@utility bg-gradient-soft {
-  background-image: var(--gradient-soft);
-}
-
-@utility text-gradient-brand {
-  background-image: var(--gradient-brand);
-  background-clip: text;
-  color: transparent;
+@utility text-brand-heading {
+  color: var(--foreground);
 }
 
 @utility shadow-card {

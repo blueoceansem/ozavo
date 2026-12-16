@@ -73,7 +73,7 @@ export function DiagnosticForm() {
         role="status"
         className="flex min-h-80 flex-col items-center justify-center gap-4 rounded-3xl bg-card p-8 text-center shadow-panel"
       >
-        <span className="relative flex size-16 items-center justify-center rounded-2xl bg-gradient-brand text-primary-foreground shadow-glow">
+        <span className="relative flex size-16 items-center justify-center rounded-2xl bg-brand-action text-primary-foreground shadow-glow">
           <span className="pulse-ring absolute inset-0 rounded-2xl bg-primary/40" aria-hidden />
           <CheckCircle2 className="relative size-8" />
         </span>
@@ -237,7 +237,7 @@ export function DiagnosticForm() {
         <button
           type="submit"
           disabled={mutation.isPending}
-          className="group mt-1 inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gradient-brand px-8 text-base font-semibold text-primary-foreground shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40 disabled:translate-y-0 disabled:opacity-70"
+          className="group mt-1 inline-flex h-14 items-center justify-center gap-2 rounded-full bg-brand-action px-8 text-base font-semibold text-primary-foreground shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40 disabled:translate-y-0 disabled:opacity-70"
         >
           {mutation.isPending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
           Quero minha demonstração

@@ -22,7 +22,6 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
-import logoAsset from "@/assets/ozavo-logo.png.asset.json";
 import { DiagnosticForm } from "@/components/landing/diagnostic-form";
 import { Reveal } from "@/components/landing/reveal";
 import {
@@ -180,7 +179,7 @@ const FAQ = [
 
 function Index() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-page-grid">
+    <div className="min-h-screen overflow-x-clip bg-background">
       <Header />
       <main>
         <Hero />
@@ -210,7 +209,7 @@ function IconTile({
   return (
     <span
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-2xl bg-gradient-brand text-primary-foreground shadow-glow transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110",
+        "flex shrink-0 items-center justify-center rounded-2xl bg-brand-action text-primary-foreground shadow-glow transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110",
         size === "lg" ? "size-16" : "size-13",
       )}
     >
@@ -226,7 +225,7 @@ function SectionHeading({ title, children }: { title: string; children?: ReactNo
         <span className="h-0.5 w-10 origin-left rounded-full bg-primary" />
         <span className="dot-slide size-2 rounded-full bg-primary" />
       </div>
-      <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight text-gradient-brand sm:text-4xl lg:text-5xl">
+      <h2 className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-brand-heading sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {children ? (
@@ -246,7 +245,7 @@ function CtaLink({ variant = "brand", className }: { variant?: "brand" | "light"
         "group inline-flex min-h-14 items-center justify-center gap-3 rounded-full px-7 py-3.5 text-center text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-3",
         variant === "light"
           ? "bg-card text-brand-blue shadow-panel hover:shadow-glow focus-visible:ring-primary-foreground/60"
-          : "bg-gradient-brand text-primary-foreground shadow-glow hover:brightness-110 focus-visible:ring-ring/40",
+          : "bg-brand-action text-primary-foreground shadow-glow hover:brightness-110 focus-visible:ring-ring/40",
         className,
       )}
     >
@@ -278,14 +277,14 @@ function Wave({ bars = 9, className }: { bars?: number; className?: string }) {
 function Header() {
   return (
     <header className="sticky top-0 z-50 w-full px-3 pt-3 md:px-5 md:pt-4">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl border border-border/70 bg-card/85 px-4 py-2.5 shadow-card backdrop-blur-md md:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-2xl border border-border/70 bg-card px-3 py-2.5 shadow-card md:gap-4 md:px-6">
         <a href="#topo" className="flex shrink-0 items-center" aria-label="Ozavo">
           <img
-            src={logoAsset.url}
+            src="/ozavo-logo.png"
             alt="Ozavo"
-            width={196}
-            height={110}
-            className="h-12 w-auto"
+            width={382}
+            height={252}
+            className="h-auto w-[124px]"
             fetchPriority="high"
           />
         </a>
@@ -297,7 +296,7 @@ function Header() {
             <a
               key={n.href}
               href={n.href}
-              className="rounded-full px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-gradient-soft hover:text-brand-deep"
+              className="rounded-full px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-brand-soft hover:text-brand-deep"
             >
               {n.label}
             </a>
@@ -305,7 +304,7 @@ function Header() {
         </nav>
         <a
           href="#diagnostico"
-          className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-gradient-brand px-5 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
+          className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-brand-action px-3 text-xs font-semibold sm:px-5 sm:text-sm text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
         >
           Solicitar demonstração
         </a>
@@ -318,15 +317,7 @@ function Hero() {
   return (
     <section id="topo" className="scroll-mt-28 px-3 pt-6 md:px-8 md:pt-10">
       <div className="mx-auto max-w-7xl drop-shadow-[0_30px_40px_color-mix(in_oklab,var(--brand-deep)_30%,transparent)]">
-        <div className="notch relative isolate overflow-hidden rounded-3xl bg-gradient-hero px-6 py-12 text-primary-foreground sm:px-10 sm:py-16 lg:px-14 lg:py-20">
-          <span
-            className="drift absolute -left-24 -top-24 -z-10 size-80 rounded-full bg-primary-foreground/15 blur-3xl"
-            aria-hidden
-          />
-          <span
-            className="drift absolute -bottom-32 right-10 -z-10 size-96 rounded-full bg-brand-blue/50 blur-3xl [animation-delay:-5s]"
-            aria-hidden
-          />
+        <div className="notch relative isolate overflow-hidden rounded-3xl bg-brand-panel px-6 py-12 text-primary-foreground sm:px-10 sm:py-16 lg:px-14 lg:py-20">
 
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
             <div className="min-w-0">
@@ -340,7 +331,7 @@ function Hero() {
                 </p>
               </Reveal>
               <Reveal delay={120}>
-                <h1 className="mt-6 text-balance text-3xl font-bold leading-[1.12] tracking-tight sm:text-4xl lg:text-[3.2rem]">
+                <h1 className="mt-6 text-balance text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl lg:text-[3.2rem]">
                   Diretor de escola, cada família sem retorno pode ser uma{" "}
                   <span className="text-brand-ice">matrícula de 2027</span> indo para outra
                   escola.
@@ -417,14 +408,14 @@ function Dores() {
           {DORES.map((d, i) => (
             <Reveal key={d.title} delay={i * 110} className="h-full">
               <article className="notch-sm group relative h-full overflow-hidden rounded-2xl border border-border/80 bg-card/80 p-6 shadow-card backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:bg-card">
-                <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-brand transition-transform duration-500 group-hover:scale-x-100" />
+                <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-brand-action transition-transform duration-500 group-hover:scale-x-100" />
                 <div className="flex items-center justify-between">
                   <IconTile icon={d.icon} motion={d.motion} />
                   <span className="text-3xl font-bold text-primary/30 transition-colors duration-300 group-hover:text-primary/70">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-6 text-lg font-semibold leading-snug text-foreground">
+                <h3 className="mt-6 text-lg font-bold leading-snug text-foreground">
                   {d.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d.text}</p>
@@ -441,18 +432,14 @@ function Solucao() {
   return (
     <section id="solucao" className="scroll-mt-28 px-3 md:px-8">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-primary/20 bg-card/60 shadow-card backdrop-blur-sm">
-        <div className="absolute inset-0 -z-10 bg-gradient-soft" aria-hidden />
-        <span
-          className="drift absolute -right-20 -top-20 -z-10 size-72 rounded-full bg-primary/20 blur-3xl"
-          aria-hidden
-        />
+        <div className="absolute inset-0 -z-10 bg-brand-soft" aria-hidden />
         <div className="grid gap-12 px-6 py-14 sm:px-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:px-14 lg:py-20">
           <Reveal variant="left" className="min-w-0 lg:sticky lg:top-32 lg:self-start">
             <div className="mb-4 flex items-center gap-3" aria-hidden>
               <span className="h-0.5 w-10 rounded-full bg-primary" />
               <span className="dot-slide size-2 rounded-full bg-primary" />
             </div>
-            <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight text-gradient-brand sm:text-4xl lg:text-5xl">
+            <h2 className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-brand-heading sm:text-4xl lg:text-5xl">
               O Ozavo não espera a família chamar. Ele vai atrás.
             </h2>
             <p className="mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -491,13 +478,13 @@ function Beneficios() {
               <article className="group grid h-full grid-cols-[auto_minmax(0,1fr)] items-start gap-5 rounded-2xl border border-border/80 bg-card/80 p-6 shadow-card backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-card sm:p-7">
                 <IconTile icon={b.icon} motion={b.motion} size="lg" />
                 <div className="min-w-0">
-                  <h3 className="text-lg font-semibold leading-snug text-foreground sm:text-xl">
+                  <h3 className="text-lg font-bold leading-snug text-foreground sm:text-xl">
                     {b.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
                     {b.text}
                   </p>
-                  <span className="mt-5 block h-1 w-16 origin-left rounded-full bg-gradient-brand transition-all duration-500 group-hover:w-28" />
+                  <span className="mt-5 block h-1 w-16 origin-left rounded-full bg-brand-action transition-all duration-500 group-hover:w-28" />
                 </div>
               </article>
             </Reveal>
@@ -518,14 +505,14 @@ function NaPratica() {
 
         <ol className="relative mt-14 grid gap-6 lg:grid-cols-5 lg:gap-4">
           <span
-            className="absolute left-7 top-4 bottom-4 w-0.5 bg-gradient-brand opacity-30 lg:left-[10%] lg:right-[10%] lg:top-7 lg:bottom-auto lg:h-0.5 lg:w-auto"
+            className="absolute left-7 top-4 bottom-4 w-0.5 bg-brand-action opacity-30 lg:left-[10%] lg:right-[10%] lg:top-7 lg:bottom-auto lg:h-0.5 lg:w-auto"
             aria-hidden
           />
           {PASSOS.map((p, i) => (
             <li key={p.text} className="relative">
               <Reveal delay={i * 140} className="h-full">
                 <div className="group grid h-full grid-cols-[auto_minmax(0,1fr)] gap-4 lg:grid-cols-1 lg:justify-items-center lg:text-center">
-                  <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-gradient-brand text-primary-foreground shadow-glow">
+                  <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-brand-action text-primary-foreground shadow-glow">
                     <span
                       className="pulse-ring absolute inset-0 rounded-full bg-primary/40"
                       style={{ animationDelay: `${i * 0.4}s` }}
@@ -548,11 +535,7 @@ function NaPratica() {
         </ol>
 
         <Reveal variant="zoom" className="mt-14">
-          <div className="notch relative isolate overflow-hidden rounded-3xl bg-gradient-hero px-6 py-10 text-primary-foreground shadow-panel sm:px-10 lg:px-14 lg:py-14">
-            <span
-              className="drift absolute -right-16 -top-24 -z-10 size-72 rounded-full bg-primary-foreground/15 blur-3xl"
-              aria-hidden
-            />
+          <div className="notch relative isolate overflow-hidden rounded-3xl bg-brand-panel px-6 py-10 text-primary-foreground shadow-panel sm:px-10 lg:px-14 lg:py-14">
             <div className="grid items-center gap-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8">
               <span className="flex size-16 items-center justify-center rounded-2xl border border-primary-foreground/30 bg-primary-foreground/15 backdrop-blur-sm">
                 <Wave className="text-brand-ice" bars={5} />
@@ -600,15 +583,7 @@ function Formulario() {
   return (
     <section id="diagnostico" className="scroll-mt-28 px-3 pb-20 md:px-8 lg:pb-28">
       <div className="mx-auto max-w-7xl drop-shadow-[0_30px_40px_color-mix(in_oklab,var(--brand-deep)_30%,transparent)]">
-        <div className="notch relative isolate overflow-hidden rounded-3xl bg-gradient-hero px-6 py-12 text-primary-foreground sm:px-10 sm:py-16 lg:px-14 lg:py-20">
-          <span
-            className="drift absolute -left-24 -bottom-24 -z-10 size-80 rounded-full bg-primary-foreground/15 blur-3xl"
-            aria-hidden
-          />
-          <span
-            className="drift absolute -top-32 right-0 -z-10 size-96 rounded-full bg-brand-blue/50 blur-3xl [animation-delay:-6s]"
-            aria-hidden
-          />
+        <div className="notch relative isolate overflow-hidden rounded-3xl bg-brand-panel px-6 py-12 text-primary-foreground sm:px-10 sm:py-16 lg:px-14 lg:py-20">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <Reveal variant="left" className="min-w-0">
               <p className="inline-flex max-w-full items-start gap-2.5 rounded-2xl border border-primary-foreground/30 bg-primary-foreground/15 px-4 py-2.5 text-sm font-medium leading-relaxed backdrop-blur-sm">
@@ -617,7 +592,7 @@ function Formulario() {
                   Estamos selecionando escolas para a fase piloto do Ozavo. A demonstração é o primeiro passo.
                 </span>
               </p>
-              <h2 className="mt-6 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              <h2 className="mt-6 text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 Solicite uma demonstração do Ozavo para a sua escola
               </h2>
               <Wave className="mt-8 h-10 text-brand-ice/80" bars={21} />
@@ -637,18 +612,18 @@ function Footer() {
     <footer className="bg-surface-dark px-4 py-12 text-surface-dark-foreground md:px-8">
       <div className="mx-auto grid max-w-7xl gap-8 rounded-3xl border border-surface-dark-foreground/10 p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-8">
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
-          <span className="flex shrink-0 items-center rounded-2xl bg-card px-3 py-2">
+          <span className="flex shrink-0 items-center rounded-2xl bg-white px-3 py-2">
             <img
-              src={logoAsset.url}
+              src="/ozavo-logo.png"
               alt="Ozavo"
-              width={196}
-              height={110}
+              width={382}
+              height={252}
               loading="lazy"
-              className="h-12 w-auto"
+              className="h-auto w-[124px]"
             />
           </span>
           <p className="min-w-0 text-sm leading-relaxed text-surface-dark-foreground/70">
-            Ozavo é um produto da{" "}
+            Ozavo — Uma solução{" "}
             <a
               href="https://aideepsolutions.com/pt"
               target="_blank"
@@ -657,7 +632,6 @@ function Footer() {
             >
               AI Deep Solutions
             </a>
-            .
           </p>
         </div>
         <p className="flex items-center gap-2 text-xs text-surface-dark-foreground/60">
