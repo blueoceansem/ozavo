@@ -18,6 +18,8 @@ export const FAIXAS_MENSALIDADE = [
   "Acima de R$ 6.000",
 ] as const;
 
+export const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
+
 export const diagnosticoSchema = z.object({
   nome: z.string().trim().min(2).max(120),
   escola: z.string().trim().min(2).max(160),
@@ -32,6 +34,10 @@ export const diagnosticoSchema = z.object({
   mensalidade: z.enum(FAIXAS_MENSALIDADE),
   // Hidden field a person leaves empty.
   trap: z.string().max(200).optional(),
+  utm_source: z.string().default(""),
+  utm_medium: z.string().default(""),
+  utm_campaign: z.string().default(""),
+  utm_content: z.string().default(""),
 });
 
 export type DiagnosticoInput = z.infer<typeof diagnosticoSchema>;

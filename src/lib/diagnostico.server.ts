@@ -21,7 +21,14 @@ export async function salvarPedido(data: DiagnosticoInput): Promise<{ ok: boolea
       const response = await fetch(webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome, escola, whatsapp, email, cargo, alunos, mensalidade, site: trap ?? "" }),
+        body: JSON.stringify({
+          nome, escola, whatsapp, email, cargo, alunos, mensalidade,
+          site: trap ?? "",
+          utm_source: data.utm_source,
+          utm_medium: data.utm_medium,
+          utm_campaign: data.utm_campaign,
+          utm_content: data.utm_content,
+        }),
         signal: AbortSignal.timeout(5000),
       });
       if (!response.ok) {

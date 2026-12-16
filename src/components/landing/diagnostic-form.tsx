@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
-import { CARGOS, FAIXAS_ALUNOS, FAIXAS_MENSALIDADE, diagnosticoSchema } from "@/lib/diagnostico";
+import { CARGOS, FAIXAS_ALUNOS, FAIXAS_MENSALIDADE, UTM_FIELDS, diagnosticoSchema } from "@/lib/diagnostico";
 import { enviarDiagnostico } from "@/lib/diagnostico.functions";
 
 const fieldClass =
@@ -17,6 +17,22 @@ function formatWhatsapp(value: string) {
   return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
 }
 
+function readCampaign() {
+  const query = new URLSearchParams(window.location.search);
+  const hasCampaign = UTM_FIELDS.some((field) => query.has(field));
+
+  return Object.fromEntries(UTM_FIELDS.map((field) => {
+    const value = query.get(field) ?? "";
+    try {
+      if (hasCampaign) window.sessionStorage.setItem(`ozavo:${field}`, value);
+      else return [field, window.sessionStorage.getItem(`ozavo:${field}`) ?? ""];
+    } catch {
+      // The URL remains available when browser storage is disabled.
+    }
+    return [field, value];
+  }));
+}
+
 export function DiagnosticForm() {
   const [nome, setNome] = useState("");
   const [escola, setEscola] = useState("");
@@ -27,6 +43,10 @@ export function DiagnosticForm() {
   const [mensalidade, setMensalidade] = useState("");
   const [trap, setTrap] = useState("");
   const [erro, setErro] = useState<string | null>(null);
+
+  useEffect(() => {
+    readCampaign();
+  }, []);
 
   const enviar = useServerFn(enviarDiagnostico);
   const mutation = useMutation({
@@ -50,7 +70,7 @@ export function DiagnosticForm() {
     e.preventDefault();
     if (mutation.isPending) return;
     setErro(null);
-    const parsed = diagnosticoSchema.safeParse({ nome, escola, whatsapp, alunos, email, cargo, mensalidade, trap });
+    const parsed = diagnosticoSchema.safeParse({ nome, escola, whatsapp, alunos, email, cargo, mensalidade, trap, ...readCampaign() });
     if (!parsed.success) {
       const campo = parsed.error.issues[0]?.path[0];
       setErro(
