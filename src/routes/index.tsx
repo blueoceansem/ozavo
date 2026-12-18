@@ -31,6 +31,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
+import { pushDataLayer } from "@/lib/tracking";
 
 const DESCRIPTION =
   "O Ozavo atende e vai atrás das famílias interessadas no WhatsApp e no telefone, agenda as visitas e entrega o histórico para a sua equipe fechar.";
@@ -242,6 +243,7 @@ function CtaLink({ variant = "brand", className }: { variant?: "brand" | "light"
   return (
     <a
       href="#diagnostico"
+      onClick={() => pushDataLayer({ event: "cta_click", cta_text: CTA })}
       className={cn(
         "group inline-flex min-h-14 items-center justify-center gap-3 rounded-full px-7 py-3.5 text-center text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-hidden focus-visible:ring-3",
         variant === "light"
@@ -305,6 +307,7 @@ function Header() {
         </nav>
         <a
           href="#diagnostico"
+          onClick={() => pushDataLayer({ event: "cta_click", cta_text: "Solicitar demonstração" })}
           className="inline-flex h-10 shrink-0 items-center justify-center rounded-full bg-brand-action px-3 text-xs font-semibold sm:px-5 sm:text-sm text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40"
         >
           Solicitar demonstração

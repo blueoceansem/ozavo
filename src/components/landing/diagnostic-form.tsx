@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 
 import { CARGOS, FAIXAS_ALUNOS, FAIXAS_MENSALIDADE, UTM_FIELDS, diagnosticoSchema } from "@/lib/diagnostico";
 import { enviarDiagnostico } from "@/lib/diagnostico.functions";
+import { pushDataLayer } from "@/lib/tracking";
 
 const fieldClass =
   "h-12 w-full rounded-xl border border-input bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground/70 transition-shadow focus-visible:border-primary focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/30";
@@ -51,12 +52,21 @@ export function DiagnosticForm() {
   const enviar = useServerFn(enviarDiagnostico);
   const mutation = useMutation({
     mutationFn: enviar,
-    onSuccess: (res) => {
+    onSuccess: (res, variables) => {
       if (!res.ok) {
         setErro("Não foi possível enviar. Tente novamente.");
         return;
       }
-      if (!trap) {
+      if (!variables.data.trap) {
+        const { utm_source, utm_medium, utm_campaign, utm_content } = variables.data;
+        pushDataLayer({
+          event: "generate_lead",
+          form_name: "demonstracao_ozavo",
+          utm_source,
+          utm_medium,
+          utm_campaign,
+          utm_content,
+        });
         const { fbq } = window as Window & { fbq?: (command: "track", event: "Lead") => void };
         fbq?.("track", "Lead");
       }
