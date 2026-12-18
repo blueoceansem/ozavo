@@ -3,6 +3,7 @@ type TrackingEvent =
   | {
       event: "lead_ozavo";
       form_name: "demonstracao_ozavo";
+      event_id?: string | undefined;
       utm_source: string;
       utm_medium: string;
       utm_campaign: string;

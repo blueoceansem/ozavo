@@ -13,7 +13,7 @@ export async function salvarPedido(data: DiagnosticoInput): Promise<{ ok: boolea
     console.error("diagnostico insert failed", error.message);
     return { ok: false };
   }
-  const webhook = process.env.OZAVO_LEADS_WEBHOOK_URL?.trim();
+  const webhook = process.env["OZAVO_LEADS_WEBHOOK_URL"]?.trim();
   if (!webhook) {
     console.error("Ozavo: OZAVO_LEADS_WEBHOOK_URL não configurada", { id });
   } else {

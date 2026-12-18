@@ -32,6 +32,16 @@ export const diagnosticoSchema = z.object({
   email: z.string().trim().max(254).email(),
   cargo: z.enum(CARGOS),
   mensalidade: z.enum(FAIXAS_MENSALIDADE),
+  meta_event: z
+    .object({
+      event_id: z.string().uuid(),
+      event_source_url: z
+        .string()
+        .max(2048)
+        .url()
+        .refine((url) => url.startsWith("https://") || url.startsWith("http://localhost")),
+    })
+    .optional(),
   // Hidden field a person leaves empty.
   trap: z.string().max(200).optional(),
   utm_source: z.string().default(""),

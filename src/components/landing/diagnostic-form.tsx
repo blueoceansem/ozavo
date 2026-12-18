@@ -3,7 +3,14 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
-import { CARGOS, FAIXAS_ALUNOS, FAIXAS_MENSALIDADE, UTM_FIELDS, diagnosticoSchema } from "@/lib/diagnostico";
+import {
+  CARGOS,
+  FAIXAS_ALUNOS,
+  FAIXAS_MENSALIDADE,
+  UTM_FIELDS,
+  diagnosticoSchema,
+  type DiagnosticoInput,
+} from "@/lib/diagnostico";
 import { enviarDiagnostico } from "@/lib/diagnostico.functions";
 import { pushDataLayer } from "@/lib/tracking";
 
@@ -22,16 +29,18 @@ function readCampaign() {
   const query = new URLSearchParams(window.location.search);
   const hasCampaign = UTM_FIELDS.some((field) => query.has(field));
 
-  return Object.fromEntries(UTM_FIELDS.map((field) => {
-    const value = query.get(field) ?? "";
-    try {
-      if (hasCampaign) window.sessionStorage.setItem(`ozavo:${field}`, value);
-      else return [field, window.sessionStorage.getItem(`ozavo:${field}`) ?? ""];
-    } catch {
-      // The URL remains available when browser storage is disabled.
-    }
-    return [field, value];
-  }));
+  return Object.fromEntries(
+    UTM_FIELDS.map((field) => {
+      const value = query.get(field) ?? "";
+      try {
+        if (hasCampaign) window.sessionStorage.setItem(`ozavo:${field}`, value);
+        else return [field, window.sessionStorage.getItem(`ozavo:${field}`) ?? ""];
+      } catch {
+        // The URL remains available when browser storage is disabled.
+      }
+      return [field, value];
+    }),
+  );
 }
 
 export function DiagnosticForm() {
@@ -51,7 +60,7 @@ export function DiagnosticForm() {
 
   const enviar = useServerFn(enviarDiagnostico);
   const mutation = useMutation({
-    mutationFn: enviar,
+    mutationFn: (variables: { data: DiagnosticoInput }) => enviar(variables),
     onSuccess: (res, variables) => {
       if (!res.ok) {
         setErro("Não foi possível enviar. Tente novamente.");
@@ -62,13 +71,23 @@ export function DiagnosticForm() {
         pushDataLayer({
           event: "lead_ozavo",
           form_name: "demonstracao_ozavo",
+          event_id: variables.data.meta_event?.event_id,
           utm_source,
           utm_medium,
           utm_campaign,
           utm_content,
         });
-        const { fbq } = window as Window & { fbq?: (command: "track", event: "Lead") => void };
-        fbq?.("track", "Lead");
+        const { fbq } = window as Window & {
+          fbq?: (
+            command: "track",
+            event: "Lead",
+            parameters: Record<string, never>,
+            options: { eventID: string },
+          ) => void;
+        };
+        if (variables.data.meta_event) {
+          fbq?.("track", "Lead", {}, { eventID: variables.data.meta_event.event_id });
+        }
       }
     },
     onError: () => setErro("Não foi possível enviar. Tente novamente."),
@@ -80,7 +99,17 @@ export function DiagnosticForm() {
     e.preventDefault();
     if (mutation.isPending) return;
     setErro(null);
-    const parsed = diagnosticoSchema.safeParse({ nome, escola, whatsapp, alunos, email, cargo, mensalidade, trap, ...readCampaign() });
+    const parsed = diagnosticoSchema.safeParse({
+      nome,
+      escola,
+      whatsapp,
+      alunos,
+      email,
+      cargo,
+      mensalidade,
+      trap,
+      ...readCampaign(),
+    });
     if (!parsed.success) {
       const campo = parsed.error.issues[0]?.path[0];
       setErro(
@@ -89,12 +118,20 @@ export function DiagnosticForm() {
           : campo === "email"
             ? "Informe um e-mail válido."
             : campo === "alunos"
-            ? "Selecione quantos alunos a escola tem."
-            : "Preencha todos os campos.",
+              ? "Selecione quantos alunos a escola tem."
+              : "Preencha todos os campos.",
       );
       return;
     }
-    mutation.mutate({ data: parsed.data });
+    mutation.mutate({
+      data: {
+        ...parsed.data,
+        meta_event: {
+          event_id: crypto.randomUUID(),
+          event_source_url: window.location.href,
+        },
+      },
+    });
   }
 
   if (enviado) {
@@ -200,7 +237,9 @@ export function DiagnosticForm() {
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="email" className="text-sm font-medium text-foreground">E-mail</label>
+          <label htmlFor="email" className="text-sm font-medium text-foreground">
+            E-mail
+          </label>
           <input
             id="email"
             name="email"
@@ -224,7 +263,9 @@ export function DiagnosticForm() {
           },
         ].map(({ name, label, options, value, setValue }) => (
           <div key={name} className="grid gap-1.5">
-            <label htmlFor={name} className="text-sm font-medium text-foreground">{label}</label>
+            <label htmlFor={name} className="text-sm font-medium text-foreground">
+              {label}
+            </label>
             <div className="relative">
               <select
                 id={name}
@@ -234,8 +275,14 @@ export function DiagnosticForm() {
                 onChange={(e) => setValue(e.target.value)}
                 className={`${fieldClass} appearance-none pr-10`}
               >
-                <option value="" disabled>Selecione</option>
-                {options.map((option) => <option key={option} value={option}>{option}</option>)}
+                <option value="" disabled>
+                  Selecione
+                </option>
+                {options.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
               </select>
               <ChevronDown
                 className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"

@@ -2,7 +2,15 @@ import { describe, expect, it } from "vitest";
 
 import { diagnosticoSchema } from "@/lib/diagnostico";
 
-const base = { nome: "Ana Souza", escola: "Colégio Horizonte", whatsapp: "(11) 98888-7777", alunos: "200 a 500" };
+const base = {
+  nome: "Ana Souza",
+  escola: "Colégio Horizonte",
+  whatsapp: "(11) 98888-7777",
+  alunos: "200 a 500",
+  email: "ana@example.com",
+  cargo: "Diretor(a)",
+  mensalidade: "Até R$ 800",
+};
 
 describe("pedido de diagnóstico", () => {
   it("aceita um pedido completo e guarda o WhatsApp só com dígitos", () => {
