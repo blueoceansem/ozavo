@@ -1,7 +1,7 @@
 type TrackingEvent =
   | { event: "cta_click"; cta_text: string }
   | {
-      event: "generate_lead";
+      event: "lead_ozavo";
       form_name: "demonstracao_ozavo";
       utm_source: string;
       utm_medium: string;

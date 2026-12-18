@@ -60,7 +60,7 @@ export function DiagnosticForm() {
       if (!variables.data.trap) {
         const { utm_source, utm_medium, utm_campaign, utm_content } = variables.data;
         pushDataLayer({
-          event: "generate_lead",
+          event: "lead_ozavo",
           form_name: "demonstracao_ozavo",
           utm_source,
           utm_medium,
